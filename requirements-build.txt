@@ -1,0 +1,4 @@
+# Needed only to build the .exe with build.py
+-r requirements.txt
+pyinstaller==6.22.3
+nuitka==4.4.4

@@ -1,0 +1,210 @@
+# AFKTrim Command Center
+> v2.0.1 source: Testing was partial; no packaged .exe was tested. Roblox's FPS cap is not active. Without psutil, the Mini HUD may report Roblox is not running even when it is. In one test, a CPU core limit above the detected count was accepted.
+
+![License: MIT](https://img.shields.io/badge/license-MIT-6D5BD0)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-6D5BD0)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-6D5BD0)
+![Transparency: external only, no injection](https://img.shields.io/badge/transparency-external%20only%2C%20no%20injection-3FB950)
+
+A lightweight Windows companion for Roblox and Revolution Macro, made for
+low-end PCs and for several Remote Desktop (RDP) sessions at once. It lowers
+Roblox's CPU and RAM use while you are AFK, and puts everything back when you
+switch it off.
+
+![Dashboard](docs/dashboard.png)
+
+## What it does
+
+| | |
+|---|---|
+| **CPU** | CPU Saver (lower priority), CPU Core Limit, EcoQoS |
+| **RAM** | Trim Now, Smart Auto-Trim, a trim after launch or after you leave the window |
+| **Roblox settings** | FPS cap, graphics level, FastFlags from Roblox's allowlist, automatic backups |
+| **Launchers** | Finds plain Roblox, Bloxstrap and Fishstrap by itself |
+| **AFK** | Auto-Rejoin (beta), power plan, cache cleaning, duplicate macro check |
+| **Several sessions** | One Master Panel to see and control every RDP session on the PC |
+| **Mini HUD** | A small window that stays on top with the live numbers |
+
+<details>
+<summary>More pictures</summary>
+
+![Optimizations](docs/optimizations.png)
+![Roblox settings](docs/roblox.png)
+![Processes](docs/processes.png)
+![Mini HUD](docs/mini-hud.png)
+
+The pictures were taken with stand-in programs instead of the real Roblox. Swap
+in your own by replacing the files in `docs/`.
+</details>
+
+## Transparency
+
+Read the code before you trust it. This is all it does:
+
+**It does**
+
+- ask Windows to change a process's priority, processor cores, efficiency mode
+  or RAM use, the same requests Task Manager and similar tools make
+  (`core/winapi.py`)
+- edit two of Roblox's settings files, only while Roblox is closed, after making
+  a backup (`core/roblox_config.py`)
+- read Roblox's own text logs, only for Auto-Rejoin (`core/rejoin.py`)
+- end a process when you click End Task, or when Auto-Rejoin restarts a
+  disconnected Roblox
+- take one small screenshot of a session, only when you click Snap in the
+  Master Panel (`core/pictures.py`)
+
+**It does not**
+
+- read or write the memory of Roblox or any other process
+- load DLLs into other processes, inject code, or change Roblox's program files
+- click, type or play for you
+- change the screen resolution, or the size and place of the Roblox window
+- connect to the internet. The link between sessions only listens on
+  `127.0.0.1` and needs a secret token
+
+**About bans.** Nobody outside Roblox can promise that a tool is free of risk,
+and Roblox can change its rules at any time. AFKTrim stays outside the game,
+which is the most a tool like this can do. It says nothing about your macro:
+whether you may use one is between you, the game and Roblox.
+
+AFKTrim is not affiliated with Roblox Corporation, Revolution Macro, Bloxstrap or
+Fishstrap.
+
+## Install
+
+### From source
+
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/windows/).
+2. Download this repository, and open a Command Prompt in its folder.
+3. Run:
+
+   ```
+   pip install -r requirements.txt
+   python main.py
+   ```
+
+`pythonw main.py` starts it without a console. If the Dashboard asks for it, run
+`pip install psutil`: without it the app still runs, but the CPU number and the
+Roblox numbers stay empty. The .exe has psutil inside.
+
+### Build the .exe
+
+```
+pip install -r requirements-build.txt
+python build.py
+```
+
+The result is `dist/AFKTrim.exe`. It needs no Python. Other options:
+
+| Command | Result |
+|---|---|
+| `python build.py --folder` | A folder instead of one file. Starts faster, and antivirus software tends to mind it less |
+| `python build.py --tool nuitka` | Compiled with Nuitka. Needs Visual Studio 2022 or newer, and takes a while |
+| `python build.py --tool both` | Both, one after the other |
+
+The app icon and the version details are included. They make the file look
+proper under Properties, but they do not stop warnings: Windows SmartScreen warns
+about any new program without a paid code signing certificate, and antivirus
+software sometimes flags PyInstaller programs by mistake. `build.py` prints the
+file's SHA-256, so you can publish it next to the download.
+
+## Use
+
+1. Close Roblox and click **AFK Overnight** on the Dashboard. It sets the FPS
+   cap and low graphics, and turns on the CPU and RAM savers.
+2. In Revolution, set the Roblox FPS to the same number (Settings > Macro >
+   Capture), or it may undo the cap.
+3. Start Roblox and your macro.
+4. Click **Balanced** to put everything back, or **Restore Everything** in
+   Settings before you delete the app.
+
+Good to know:
+
+- Switches that change Roblox's files need Roblox closed. The app tells you.
+- Low-FPS Mode and Low Graphics apply to one Windows account. In an RDP setup,
+  run AFKTrim inside each session.
+- A Roblox update removes the FastFlags from plain Roblox. AFKTrim notices at its
+  next start. With Bloxstrap or Fishstrap they stay.
+- Keep the Mini HUD off the Roblox window, because it would block the macro's view
+  and clicks. It always stays on your main screen.
+- Auto-Rejoin is off by default and no preset turns it on. Turn off your
+  macro's own reconnect first.
+
+### What the labels mean
+
+They go by what Roblox's files and Windows say, not by what you clicked.
+
+| Label | Meaning |
+|---|---|
+| **Saved** | In Roblox's file. Used the next time Roblox starts |
+| **Applied** | In Roblox's file, and Roblox is running |
+| **Pending restart** | Roblox's file says something else, for example 60 FPS instead of 30. Close Roblox: AFKTrim saves the setting again, then start Roblox |
+| **Not active** | A Roblox update removed the FastFlags. Close Roblox and switch it off and on |
+| **Partial** | It worked for some processes or some switches. The label says which one failed and why |
+| **Failed** | It worked for none |
+
+"Access denied" usually means that Roblox was started as administrator. Start
+AFKTrim as administrator too, or start Roblox normally.
+
+### Several RDP sessions
+
+Open Settings > Link Mode. Choose **Master Hub** on your main desktop and
+**Worker** in every other session, and paste the same link token there. The
+Master Panel can then trim, switch presets and take a screenshot. Those four
+buttons are all a Worker accepts.
+
+### Coming from an earlier version
+
+Copy your old `config.json` next to `main.py` (or next to the `.exe`) **before**
+the first start. It holds your original FPS and
+graphics values and your power plan.
+
+## Where it keeps things
+
+| What | Where |
+|---|---|
+| Settings | `config.json` next to the app, or `%LOCALAPPDATA%\AFKTrim` if that folder is read-only |
+| Logs and backups | `%LOCALAPPDATA%\AFKTrim` |
+
+`config.json` holds file paths, your game link and the link token. Do not post
+it when you ask for help. `.gitignore` already leaves it out.
+
+## The code
+
+```
+main.py               entry point: display scaling, single instance, error handling
+build.py              builds the .exe
+core/                 everything except the window; never imports tkinter
+  engine.py           what every switch, preset and button does
+  winapi.py           every call to Windows
+  optimizer.py        RAM, priority, cores, EcoQoS, process watchdog
+  roblox_config.py    settings file, FastFlag allowlist, launcher detection
+  system.py           folders, administrator check, power plan, backups
+  telemetry.py        live numbers, on a thread that sleeps while hidden
+  logger.py           log file and live feed
+  ...
+ui/                   the window
+  main_window.py      connects the engine and the tabs
+  pages/              one module per tab
+  widgets.py          buttons, switches, cards, bars
+  canvas_bg.py        the starfield
+  mini_hud.py         the small overlay
+tests/                python -m unittest
+```
+
+Checks before you send a change:
+
+```
+python -m unittest
+pip install mypy types-psutil
+mypy --strict --platform win32 .
+```
+
+The FastFlag allowlist is `ALLOWLIST` in `core/roblox_config.py`. Roblox can
+change its list without notice, so compare it with the official one now and then.
+
+## License
+
+[MIT](LICENSE). Free to use, change and share, also in things you sell, as long
+as the license text stays with it.

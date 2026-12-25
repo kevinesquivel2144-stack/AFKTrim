@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.venv/
+venv/
+
+# Builds
+build/
+dist/
+*.spec
+*.build/
+*.dist/
+*.onefile-build/
+
+# Personal: settings hold file paths, your game link and the link token
+config.json
+config.json.*
+logs/
+backups/
+*.log
+roblox-settings-*.zip
+
+# Editors and Windows
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
