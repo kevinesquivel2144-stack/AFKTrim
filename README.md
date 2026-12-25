@@ -8,6 +8,9 @@
 
 AFKTrim is a Windows companion for Roblox and Revolution Macro. It offers process and settings controls for AFK use and multiple Remote Desktop sessions. Results vary, and restoration was not fully tested in this snapshot.
 
+**Source-only preview:** [Download the current source ZIP](https://github.com/kevinesquivel2144-stack/AFKTrim/archive/refs/heads/main.zip) | [Installation](#install) | [v2.0.1 release notes](https://github.com/kevinesquivel2144-stack/AFKTrim/releases/tag/v2.0.1)
+No prebuilt executable is included.
+
 ![Dashboard](docs/dashboard.png)
 
 ## What it does
