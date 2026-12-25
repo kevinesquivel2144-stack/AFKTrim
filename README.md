@@ -76,7 +76,7 @@ Fishstrap.
 ### From source
 
 1. Install [Python 3.10 or newer](https://www.python.org/downloads/windows/).
-2. Download this repository, and open a Command Prompt in its folder.
+2. On GitHub, click **Code > Download ZIP**, extract the ZIP, and open a Command Prompt in its folder.
 3. Run:
 
    ```
