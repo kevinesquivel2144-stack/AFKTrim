@@ -198,6 +198,12 @@ mypy --strict --platform win32 .
 The FastFlag allowlist is `ALLOWLIST` in `core/roblox_config.py`. Roblox can
 change its list without notice, so compare it with the official one now and then.
 
+## Feedback and contributions
+
+Report bugs or suggest improvements in [GitHub Issues](https://github.com/kevinesquivel2144-stack/AFKTrim/issues). Pull requests are welcome; see the checks above.
+
+For a bug report, include the AFKTrim version or commit, Windows and Python versions, steps to reproduce, and what you expected and observed. Issues are public: remove usernames, file paths, private-server links, tokens and other personal information from screenshots and logs before posting.
+
 ## License
 
 [MIT](LICENSE). Free to use, change and share, also in things you sell, as long
