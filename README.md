@@ -22,17 +22,16 @@ AFKTrim is a Windows companion for Roblox and Revolution Macro. It offers proces
 | **Several sessions** | One Master Panel to see and control every RDP session on the PC |
 | **Mini HUD** | A small window that stays on top with the live numbers |
 
-<details>
-<summary>More pictures</summary>
+## Screenshots
 
-![Optimizations](docs/optimizations.png)
-![Roblox settings](docs/roblox.png)
-![Processes](docs/processes.png)
-![Mini HUD](docs/mini-hud.png)
+| Optimizations | Roblox settings |
+| :---: | :---: |
+| ![Optimizations](docs/optimizations.png) | ![Roblox settings](docs/roblox.png) |
+| Processes | Mini HUD |
+| ![Processes](docs/processes.png) | ![Mini HUD](docs/mini-hud.png) |
 
 The pictures were taken with stand-in programs instead of the real Roblox. Swap
 in your own by replacing the files in `docs/`.
-</details>
 
 ## Transparency
 
