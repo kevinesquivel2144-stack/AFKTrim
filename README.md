@@ -6,10 +6,7 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-6D5BD0)
 ![Transparency: external only, no injection](https://img.shields.io/badge/transparency-external%20only%2C%20no%20injection-3FB950)
 
-A lightweight Windows companion for Roblox and Revolution Macro, made for
-low-end PCs and for several Remote Desktop (RDP) sessions at once. It lowers
-Roblox's CPU and RAM use while you are AFK, and puts everything back when you
-switch it off.
+AFKTrim is a Windows companion for Roblox and Revolution Macro. It offers process and settings controls for AFK use and multiple Remote Desktop sessions. Results vary, and restoration was not fully tested in this snapshot.
 
 ![Dashboard](docs/dashboard.png)
 
@@ -19,7 +16,7 @@ switch it off.
 |---|---|
 | **CPU** | CPU Saver (lower priority), CPU Core Limit, EcoQoS |
 | **RAM** | Trim Now, Smart Auto-Trim, a trim after launch or after you leave the window |
-| **Roblox settings** | FPS cap, graphics level, FastFlags from Roblox's allowlist, automatic backups |
+| **Roblox settings** | Graphics level, settings-file backups, and FastFlags; the FPS cap is not active in v2.0.1 |
 | **Launchers** | Finds plain Roblox, Bloxstrap and Fishstrap by itself |
 | **AFK** | Auto-Rejoin (beta), power plan, cache cleaning, duplicate macro check |
 | **Several sessions** | One Master Panel to see and control every RDP session on the PC |
@@ -86,7 +83,7 @@ Fishstrap.
 
 `pythonw main.py` starts it without a console. If the Dashboard asks for it, run
 `pip install psutil`: without it the app still runs, but the CPU number and the
-Roblox numbers stay empty. The .exe has psutil inside.
+Roblox numbers stay empty. No packaged .exe was tested for this snapshot.
 
 ### Build the .exe
 
@@ -95,7 +92,7 @@ pip install -r requirements-build.txt
 python build.py
 ```
 
-The result is `dist/AFKTrim.exe`. It needs no Python. Other options:
+The build script targets `dist/AFKTrim.exe`; no packaged build was tested for this snapshot. Other options:
 
 | Command | Result |
 |---|---|
@@ -111,21 +108,16 @@ file's SHA-256, so you can publish it next to the download.
 
 ## Use
 
-1. Close Roblox and click **AFK Overnight** on the Dashboard. It sets the FPS
-   cap and low graphics, and turns on the CPU and RAM savers.
-2. In Revolution, set the Roblox FPS to the same number (Settings > Macro >
-   Capture), or it may undo the cap.
-3. Start Roblox and your macro.
-4. Click **Balanced** to put everything back, or **Restore Everything** in
-   Settings before you delete the app.
+1. Note your current settings and keep backups before making changes. Close Roblox when AFKTrim asks to change its files.
+2. Try **AFK Overnight** on the Dashboard. The FPS cap is not active in v2.0.1; use Roblox's own framerate setting and check your actual results instead.
+3. Start Roblox and your macro, then check that both work as expected. Keep the Mini HUD clear of the Roblox window.
+4. Use **Balanced** or **Restore Everything** to undo changes, then verify your settings manually. Restoration was not fully tested in this snapshot.
 
 Good to know:
 
 - Switches that change Roblox's files need Roblox closed. The app tells you.
-- Low-FPS Mode and Low Graphics apply to one Windows account. In an RDP setup,
-  run AFKTrim inside each session.
-- A Roblox update removes the FastFlags from plain Roblox. AFKTrim notices at its
-  next start. With Bloxstrap or Fishstrap they stay.
+- Graphics changes are per Windows account. The FPS cap is inactive, and Roblox or launcher updates may change how settings behave.
+- Keep the CPU core limit at or below the detected count; v2.0.1 accepted a higher value in one test.
 - Keep the Mini HUD off the Roblox window, because it would block the macro's view
   and clicks. It always stays on your main screen.
 - Auto-Rejoin is off by default and no preset turns it on. Turn off your
